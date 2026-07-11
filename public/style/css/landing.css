@@ -1,8 +1,8 @@
 :root {
   /* Color Palette */
   --primary: #2D3436;
-  --secondary: #0984E3;
-  --accent: #00B894;
+  --secondary: #000000;
+  --accent: #0984E3;
   --background: #F5F6FA;
   --text: #2D3436;
   --text-light: #636E72;
@@ -96,6 +96,11 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
 }
 
+.hero-text em {
+  display: block;
+  margin-top: var(--spacing-md);
+}
+
 .portrait-container {
   flex: 0 0 150px;
   height: 200px;
@@ -134,6 +139,17 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-sm);
 }
 
+.experience-roles {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: 0.5rem;
+}
+
+.experience-role {
+  padding-left: var(--spacing-sm);
+  /* border-left: 2px solid var(--secondary); */
+}
+
 .experience-meta {
   display: flex;
   justify-content: space-between;
@@ -162,10 +178,10 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.project-card:hover {
+/* .project-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-lg);
-}
+} */
 
 /* Buttons */
 .button {

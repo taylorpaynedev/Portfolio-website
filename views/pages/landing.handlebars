@@ -17,6 +17,7 @@
     
     <!-- Scripts -->
     <script defer src="../../modeDetect.js"></script>
+    <script defer src="/js/email.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -40,12 +41,20 @@
     <section id="home" class="hero">
         <div class="mainContainer">
             <div class="hero-content">
-                <div class="portrait-container">
-                    <img src="portrait.jpeg" alt="Professional portrait of {{name}}">
-                </div>
+                {{#if portrait}}
+                    <div class="portrait-container">
+                        <img src="{{portrait}}" alt="Professional portrait of {{name}}">
+                    </div>
+                {{/if}}
                 <div class="hero-text">
                     <h1 class="js-type animate-fadeIn">{{name}}</h1>
-                    <h2 class="animate-fadeIn" style="animation-delay: 0.2s">{{title1}} | {{title2}}</h2>
+                    {{#if title1}}
+                        <h2 class="animate-fadeIn" style="animation-delay: 0.2s">{{title1}}{{#if title2}} | {{title2}}{{/if}}</h2>
+                    {{else}}
+                        {{#if title2}}
+                            <h2 class="animate-fadeIn" style="animation-delay: 0.2s">{{title2}}</h2>
+                        {{/if}}
+                    {{/if}}
                     <em class="animate-fadeIn" style="animation-delay: 0.3s">{{aboutme}}</em>
                 </div>
             </div>
@@ -60,14 +69,31 @@
                 {{#each experiences}}
                     <div class="experience-item">
                         <h3 class="experience-company">{{company}}</h3>
-                        <p class="experience-meta">
-                            <span class="experience-left">
-                                <strong class="experience-title">{{title}}</strong>
-                                <span class="experience-location"> — {{location}}</span>
-                            </span>
-                            <span class="experience-timeframe">{{timeframe}}</span>
-                        </p>
-                        {{#if desc}}<p class="experience-desc">{{desc}}</p>{{/if}}
+                        {{#if roles}}
+                            <div class="experience-roles">
+                                {{#each roles}}
+                                    <div class="experience-role">
+                                        <p class="experience-meta">
+                                            <span class="experience-left">
+                                                <strong class="experience-title">{{title}}</strong>
+                                                <span class="experience-location"> — {{../location}}</span>
+                                            </span>
+                                            <span class="experience-timeframe">{{timeframe}}</span>
+                                        </p>
+                                        {{#if desc}}<p class="experience-desc">{{desc}}</p>{{/if}}
+                                    </div>
+                                {{/each}}
+                            </div>
+                        {{else}}
+                            <p class="experience-meta">
+                                <span class="experience-left">
+                                    <strong class="experience-title">{{title}}</strong>
+                                    <span class="experience-location"> — {{location}}</span>
+                                </span>
+                                <span class="experience-timeframe">{{timeframe}}</span>
+                            </p>
+                            {{#if desc}}<p class="experience-desc">{{desc}}</p>{{/if}}
+                        {{/if}}
                     </div>
                 {{/each}}
             </div>
@@ -86,14 +112,14 @@
             <h2 class="section-title">Projects</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <a href="https://github.com/mentaldropouts/collageApp" class="project-link">
+                    <a href="https://github.com/taylorpaynedev/Collage-Maker" class="project-link">
                         <h3>{{project1.title}}</h3>
                         <p class="project-description">{{project1.desc}}</p>
                     </a>
                 </div>
 
                 <div class="project-card">
-                    <a href="https://github.com/mentaldropouts/PokemonDeciderApp" class="project-link">
+                    <a href="https://github.com/taylorpaynedev/PokemonDeciderApp" class="project-link">
                         <h3>{{project2.title}}</h3>
                         <p class="project-description">{{project2.desc}}</p>
                     </a>
@@ -125,7 +151,7 @@
                 <a href={{button3.url}} class="button" target="_blank" rel="noopener noreferrer">
                     {{button3.text}}
                 </a>
-                <a href="mailto:taylorpaynedev@gmail.com" class="button">
+                <a class="button js-email" data-user="taylorpaynedev" data-domain="gmail.com">
                     Contact Me
                 </a>
             </div>

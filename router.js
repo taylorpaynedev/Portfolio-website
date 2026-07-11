@@ -16,16 +16,26 @@ router.route('/')
 console.log("Home was accessed");
 res.render('landing',{
         name: 'Taylor Payne',
-        title1: 'Software Engineer',
-        title2: 'Dog Lover',
-        aboutme: 'Hello! I am a Software Engineer based in London, KY. I graduated from the University of Kentucky in 2024 with a Bachelor\'s degree in Computer Science.',
+        portrait: '',
+        title1: '',
+        title2: '',
+        aboutme: 'I am a Software Engineer based in London, KY with an interest in Application Development, Game Development and Machine Learning. I graduated from the University of Kentucky in 2024 with a Bachelor\'s degree in Computer Science.',
                 experiences: [
                         {
                                 company: 'Health Company',
-                                title: 'Associate Software Engineer',
                                 location: 'Remote',
-                                timeframe: 'June 2024 - Present',
-                                desc: 'Full Stack development of Route optimization and Scheduling Applications/Systems'
+                                roles: [
+                                        {
+                                                title: 'Software Development Engineer',
+                                                timeframe: 'April 2026 - Present',
+                                                desc: 'Implementing and maintaining new aspects of enterprise scheduling systems.'
+                                        },
+                                        {
+                                                title: 'Associate Software Engineer',
+                                                timeframe: 'June 2024 - April 2026',
+                                                desc: 'Full Stack development of Route optimization and Scheduling Applications/Systems'
+                                        }
+                                ]
                         },
                         {
                                 company: 'University of Kentucky',

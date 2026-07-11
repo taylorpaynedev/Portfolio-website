@@ -1,0 +1,16 @@
+# Portfolio site — welcome to legitimate search engines and preview bots.
+User-agent: *
+Allow: /
+
+# Keep the raw resume PDF from being indexed directly.
+Disallow: /pdf/
+
+# Block a few known aggressive AI/content scrapers (optional; remove any you don't mind).
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
